@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Pattern Generator</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <h1>Advanced Pattern Generator</h1>
+
+    <input id="size" type="number" value="5" min="1" max="15">
+    <div class="container">
+
+        <button onclick="pattern1()">Numbers (5->1)</button>
+        <button onclick="pattern2()">Numbers (1->5)</button>
+        <button onclick="pattern3()">Star Box</button>
+        <button onclick="pattern4()">Hash Box</button>
+
+        <button onclick="pattern5()">Triangle (1->5)</button>
+        <button onclick="pattern6()">Triangle (5->1)</button>
+        <button onclick="pattern7()">Increase (*)</button>
+        <button onclick="pattern8()">Decrease (#)</button>
+
+    </div>
+
+    <div class="output-container">
+        <div id="output"></div>
+    </div>
+
+    <script>
+
+        function animatePrint(lines) {
+            let output = document.getElementById("output");
+            output.innerHTML = "";
+            let i = 0;
+
+            function show() {
+                if (i < lines.length) {
+                    let div = document.createElement("div");
+
+                    let colors = ["red","blue","green","yellow","orange","pink","purple"];
+                    div.style.color = colors[Math.floor(Math.random()*colors.length)];
+
+                    div.innerText = lines[i];
+                    output.appendChild(div);
+                    i++;
+                    setTimeout(show, 150);
+                }
+            }
+
+            show();
+        }
+
+        function getSize() {
+            return parseInt(document.getElementById("size").value) || 5;
+        }
+
+        function pattern1() {
+            let n = getSize();
+            let lines = [];
+            for (let i = n; i >= 1; i--) {
+                lines.push((i + " ").repeat(n));
+            }
+            animatePrint(lines);
+        }
+
+        function pattern2() {
+            let n = getSize();
+            let lines = [];
+            for (let i = 1; i <= n; i++) {
+                lines.push((i + " ").repeat(n));
+            }
+            animatePrint(lines);
+        }
+
+        function pattern3() {
+            let n = getSize();
+            let lines = [];
+            for (let i = 0; i < n; i++) {
+                lines.push("* ".repeat(n));
+            }
+            animatePrint(lines);
+        }
+
+        function pattern4() {
+            let n = getSize();
+            let lines = [];
+            for (let i = 0; i < n; i++) {
+                lines.push("# ".repeat(n));
+            }
+            animatePrint(lines);
+        }
+
+        function pattern5() {
+            let n = getSize();
+            let lines = [];
+            for (let i = 1; i <= n; i++) {
+                lines.push("* ".repeat(i));
+            }
+            animatePrint(lines);
+        }
+
+        function pattern6() {
+            let n = getSize();
+            let lines = [];
+            for (let i = n; i >= 1; i--) {
+                lines.push("# ".repeat(i));
+            }
+            animatePrint(lines);
+        }
+
+        function pattern7() {
+            let n = getSize();
+            let lines = [];
+            for (let i = n; i <= n + 4; i++) {
+                lines.push("* ".repeat(i));
+            }
+            animatePrint(lines);
+        }
+
+        function pattern8() {
+            let n = getSize();
+            let lines = [];
+            for (let i = n + 4; i >= n; i--) {
+                lines.push("# ".repeat(i));
+            }
+            animatePrint(lines);
+        }
+
+    </script>
+
+</body>
+
+</html>
